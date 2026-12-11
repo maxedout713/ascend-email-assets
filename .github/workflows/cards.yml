@@ -1,0 +1,30 @@
+name: Make holiday cards
+
+on:
+  push:
+    paths:
+      - "cards-src/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pillow>=10"
+      - run: python cards-src/make_cards.py
+      - name: Save cards
+        run: |
+          git config user.name "ascend-cards"
+          git config user.email "actions@github.com"
+          git add holiday-2026
+          git diff --cached --quiet || git commit -m "Holiday cards $(date -u +%F)"
+          git pull --rebase || true
+          git push
