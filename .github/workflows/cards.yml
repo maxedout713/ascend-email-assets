@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "ascend-cards"
           git config user.email "actions@github.com"
-          git add holiday-2026
+          git add holiday-2026 holiday-2026b
           git diff --cached --quiet || git commit -m "Holiday cards $(date -u +%F)"
           git pull --rebase || true
           git push
